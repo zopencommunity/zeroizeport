@@ -1,0 +1,16 @@
+log/
+log.DEV/
+log.STABLE/
+build/
+install/
+.pip-cache/
+.zoslib_hooks/
+
+# Ignore source directories created by zopen-build
+libc*/
+mio*/
+socket2*/
+tokio*/
+getrandom*/
+zeroize*/
+utils*/

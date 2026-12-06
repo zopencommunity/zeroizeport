@@ -1,0 +1,20 @@
+diff --git a/zeroize/src/barrier.rs b/zeroize/src/barrier.rs
+index 5336bb2..f663b5e 100644
+--- a/zeroize/src/barrier.rs
++++ b/zeroize/src/barrier.rs
+@@ -52,6 +52,7 @@
+ pub fn optimization_barrier<T: ?Sized>(val: &T) {
+     #[cfg(all(
+         not(miri),
++        not(all(target_arch = "s390x", target_os = "zos")),
+         any(
+             target_arch = "aarch64",
+             target_arch = "arm",
+@@ -73,6 +74,7 @@ pub fn optimization_barrier<T: ?Sized>(val: &T) {
+     }
+     #[cfg(not(all(
+         not(miri),
++        not(all(target_arch = "s390x", target_os = "zos")),
+         any(
+             target_arch = "aarch64",
+             target_arch = "arm",
