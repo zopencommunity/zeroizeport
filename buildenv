@@ -16,6 +16,14 @@ ZEROIZE_VERSION="1.9.2"
 # IBM's cross rustc (see LOP_HOST in zopen-lop-lib).
 
 # Locate the framework library: installed zopen first, then local workspace
+
+# --- LoP cross-compilation configuration (REQUIRED; no framework defaults) ---
+# Every deployment supplies its own LoP host and cross toolchain paths.
+# For reference, a working setup uses IBM cross rustc targeting s390x-ibm-zos.
+export LOP_HOST="${LOP_HOST:-}"
+export LOP_RUSTC="${LOP_RUSTC:-}"
+export LOP_CARGO="${LOP_CARGO:-}"        # optional: cargo falls back on LoP
+
 if [ -z "${ZOPEN_LOP_LIB:-}" ]; then
   _zrc_bin="$(command -v zopen-rust-cross-compile 2>/dev/null)"
   if [ -n "$_zrc_bin" ] && [ -f "$(dirname "$_zrc_bin")/zopen-lop-lib" ]; then
