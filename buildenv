@@ -1,4 +1,4 @@
-# bump: zeroize-version /ZEROIZE_VERSION="(.*)"/ https://github.com/|*
+# bump: zeroize-version /ZEROIZE_VERSION="(.*)"/ https://github.com/RustCrypto/utils.git|*
 ZEROIZE_VERSION="1.9.2"
 
 #
