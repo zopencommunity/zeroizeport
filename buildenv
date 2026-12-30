@@ -98,13 +98,27 @@ zopen_install_all() {
   return 0
 }
 
-zopen_check_results() {
-  echo "actualFailures:0"
-  echo "totalTests:1"
-  echo "expectedFailures:0"
-  echo "expectedTotalTests:1"
-}
 
 zopen_get_version() {
   echo "$ZEROIZE_VERSION"
+}
+
+# --- z/OS smoke test wiring (added zeroizeport test pass) ---
+export ZOPEN_CHECK="zopen_check"
+zopen_check()
+{
+  # validate the installed patched crate source
+  _port_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+  bash "${_port_dir}/patches/smoke_test.sh" "${ZOPEN_INSTALL_DIR}/share/rust-zos/zeroize"
+}
+zopen_check_results()
+{
+  dir="$1"; pfx="$2"
+  chk="${dir}/${pfx}check.log"
+  total=$(grep -m1 'SMOKE_TOTAL=' "${chk}" 2>/dev/null | sed 's/.*SMOKE_TOTAL=//' | awk '{print $1}')
+  pass=$(grep -m1 'SMOKE_PASS=' "${chk}" 2>/dev/null | sed 's/.*SMOKE_PASS=//' | awk '{print $1}')
+  echo "totalTests:${total:-0}"
+  echo "actualFailures:$(( ${total:-0} - ${pass:-0} ))"
+  echo "expectedFailures:0"
+  echo "expectedTotalTests:${total:-0}"
 }
