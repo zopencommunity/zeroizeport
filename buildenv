@@ -28,9 +28,8 @@ if [ -z "${ZOPEN_LOP_LIB:-}" ]; then
   _zrc_bin="$(command -v zopen-rust-cross-compile 2>/dev/null)"
   if [ -n "$_zrc_bin" ] && [ -f "$(dirname "$_zrc_bin")/zopen-lop-lib" ]; then
     ZOPEN_LOP_LIB="$(dirname "$_zrc_bin")/zopen-lop-lib"
-  else
-    ZOPEN_LOP_LIB="/home/haritha/code/bazel-7.2.0/git_cross_compile/meta/bin/zopen-lop-lib"
   fi
+  # else: leave unset; zopen-lop-lib must be on PATH or exported
   unset _zrc_bin
 fi
 if [ -f "$ZOPEN_LOP_LIB" ]; then
